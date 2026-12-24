@@ -1,0 +1,5 @@
+// tutto sta su un blocco per appunti giallo; il disegno della stanza passa da un filtro che fa tremare le linee
+const pad=document.createElement('div');pad.id='pad';const rl=document.createElement('div');rl.id='rl';pad.append(rl);for(const i of['top','bar','main'])pad.append(document.getElementById(i));document.body.prepend(pad);
+const d=document.createElement('div');d.innerHTML='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="mano" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6"/></filter></svg>';document.body.append(d);
+const tr='<pattern id="tratti" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="6" height="6" style="fill:#ffe873;stroke:none"/><path d="M0 0V6" style="stroke:#1b2f7a;stroke-width:1.6"/></pattern>';
+return{scene(sc){sc.querySelector('defs')?.insertAdjacentHTML('beforeend',tr)}}

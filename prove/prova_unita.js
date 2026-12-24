@@ -1,0 +1,3 @@
+const fs=require('fs'),D=require('path').join(__dirname,'../gioco/');const {nuovoG}=new Function(fs.readFileSync(D+'motore.js','utf8')+';return{nuovoG}')();const P=require(D+'prove.js');
+const html=fs.readFileSync(D+'index.html','utf8');
+P.esegui({nuovoG,simula:require(D+'bot.js'),TESTI:require(D+'testi.js'),cfg:JSON.parse(process.argv[2]||'{}'),src:html}).then(R=>{let g='';for(const r of R){if(r.g!==g)console.log('\n'+(g=r.g));console.log((r.ok?'  ok   ':'  NO   ')+r.n+(r.e?'  →  '+r.e:'')+(r.ms>900?`  (${r.ms} ms)`:''))}const k=R.filter(r=>!r.ok).length;console.log(`\n${R.length-k} su ${R.length}`);process.exit(k?1:0)});

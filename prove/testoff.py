@@ -1,0 +1,35 @@
+from playwright.sync_api import sync_playwright
+import time
+with sync_playwright() as p:
+    b=p.chromium.launch(executable_path=__import__('os').environ.get('CHROME') or None,args=['--no-sandbox'])
+    c=b.new_context(viewport={'width':390,'height':844},locale='it-IT');g=c.new_page();er=[]
+    g.on('pageerror',lambda e:er.append(str(e)));g.on('console',lambda m:er.append(m.text) if m.type=='error' and 'ERR_' not in m.text else None)
+    g.route('**/fonts*/**',lambda r:r.abort())
+    # finto database, come quello dell'artifact
+    g.add_init_script("""window.__db={v:null};window.claude={use:async()=>({doc:()=>({onSnapshot(f){setTimeout(()=>f({exists:!!__db.v,data:()=>__db.v,metadata:{}}),200)},async set(v){__db.v=v}})})}""")
+    g.add_init_script("localStorage.setItem('occasionale.officina',localStorage.getItem('occasionale.officina')||JSON.stringify({n:{},t:{'d.dog.n':['cane','Old dog']},add:{},ts:1}))");g.goto('file://'+__import__('os').path.abspath('../gioco')+'/index.html#officina');time.sleep(.8)
+    S=lambda n:g.screenshot(path=f'/tmp/o{n}.png')
+    W=lambda x=300:g.wait_for_timeout(x)
+    for k in ['prova','unl','gig','obj','pc','sk','job','life','prod','form','txt','json']:
+        g.click(f'[data-o="sec|{k}"]');W()
+        ids=g.eval_on_selector_all('[data-d]','e=>e.map(x=>x.dataset.d)')
+        for i in ids[:60]: g.evaluate("i=>{document.querySelector(`[data-d=\"${i}\"]`).open=true}",i);W(12)
+        W();ov=g.evaluate("()=>{const m=document.getElementById('of-m');return [m.scrollWidth-m.clientWidth,m.innerText.match(/undefined|NaN|\\[object/g),m.querySelectorAll('input,textarea').length,[...m.querySelectorAll('b')].map(x=>x.textContent).filter(t=>/^\\w+\\.\\w+\\.[nd]$/.test(t)).slice(0,5)]}")
+        print(k,len(ids),ov)
+        for i in ids[:60]: g.evaluate("i=>{document.querySelector(`[data-d=\"${i}\"]`).open=false}",i)
+        W(100)
+    g.click('[data-o="sec|gig"]');W();g.click('[data-d="D.pizza"]>summary');W()
+    g.fill('[data-n="D.pizza.p"]','9,5');g.fill('[data-t="d.pizza.n"]','Sgnam: porta una <b>calzone</b>');W();g.press('[data-n="D.pizza.p"]','Tab');W();S(1);g.evaluate("()=>document.getElementById('of-m').scrollTop=620");W();S(2)
+    g.click('[data-o="new|D"]');W();S(3)
+    g.click('[data-o="sec|obj"]');W();g.click('[data-d="U1.mat"]>summary');W();g.select_option('[data-o="fa|U1.mat.fx"]','patMax');W();g.fill('[data-j="U1.mat.fx|patMax"]','12');g.select_option('[data-o="wa|U1.mat.w"]','sk.hello');W();S(4)
+    g.click('[data-o="new|U1"]');W()
+    g.click('[data-o="sec|form"]');W();g.fill('[data-f="need"]','b + s*g*2');W();g.fill('[data-f="rent"]','40 + pippo');W();S(5)
+    print('errore formula:',g.inner_text('.of-w'));g.fill('[data-f="rent"]','40 + 3*m')
+    g.click('[data-o="sec|txt"]');W();g.click('[data-d="pool.intro"]>summary');W();g.click('[data-o="pa|intro"]');W();g.fill('#of-q','mattress');W();S(6)
+    g.click('[data-o="sec|prova"]');W();g.click('[data-o="run"]');t=time.time();g.wait_for_selector('.of-ml',timeout=60000);W(200);g.wait_for_function("()=>!document.querySelector('.of-pb')",timeout=60000);print('simulazione',round(time.time()-t,1));S(7);g.screenshot(path='/tmp/o7.png');W(1500)
+    g.click('[data-o="sec|unl"]');W();S(10);g.click('[data-d="ord.RI"]>summary');W();g.click('[data-o="mv|RI|3|-1"]');W();print(g.inner_text('[data-d="ord.RI"]')[:160]);print(g.inner_text('#of-st'));print('db:',g.evaluate("()=>__db.v&&__db.v.json"))
+    g.click('[data-o="un"]');W();g.click('[data-o="bye"]');W();S(8)
+    print('nel gioco:',g.evaluate("()=>[G.LIVE.D.pizza.p,G.F.need,G.LIVE.U1.mat,document.body.innerText.slice(0,500)]"))
+    g.reload();W(900);print('dopo ricarica',g.evaluate("()=>G.LIVE.D.pizza.p"))
+    g.set_viewport_size({'width':1280,'height':800});g.evaluate("()=>OFF.show()");g.click('[data-o="sec|gig"]');W();g.click('[data-d="D.pizza"]>summary');W();S(9)
+    print('ERRORI',er)

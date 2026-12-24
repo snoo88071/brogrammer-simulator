@@ -1,0 +1,3 @@
+const d=require('path').resolve(process.argv[2]),fs=require('fs');const {nuovoG}=new Function(fs.readFileSync(d+'/motore.js','utf8')+';return{nuovoG}')(),sim=require(d+'/bot.js');
+const R=[],H={};let ov=0;for(let i=0;i<40;i++){const g=nuovoG();if(process.argv[3])g.apply(JSON.parse(process.argv[3]));const b=sim(g,2,12);b.vai(3000);R.push({...b.m,day:b.s.day,ills:b.s.ills});if(b.s.over){ov++;const k=b.s.over.med?'osp':'affitto@'+Math.round(b.s.over.d/45);H[k]=(H[k]||0)+1}}
+const q=k=>{const a=R.map(m=>m[k]??999).sort((x,y)=>x-y);return k+' '+[10,20,30].map(i=>a[i]).join('/')};console.log(d.slice(-8),['#ins','#skill','chairf','tbl','lap','s.hello','vitc','mat','ills'].map(q).join(' | '),ov,JSON.stringify(H))

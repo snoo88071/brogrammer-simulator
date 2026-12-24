@@ -1,0 +1,121 @@
+/* Aspetto del gioco. Due mondi, stessa casa: il telefono crepato all'inizio (body.phone), il portatile usato dopo averlo comprato (body.pc).
+   La base (misure, liste, fisarmoniche, finestre) sta in index.html; qui colori, caratteri e cornici. */
+:root{color-scheme:light;--bg:#e3eef0;--pan:#fff;--ink:#14262b;--dim:#4f666d;--line:#d3e0e3;--yel:#ff6a3d;--dk:#0b2e36;--blu:#0a7d5a;--wall:#f0c76b;--wall2:#e8b953;--desk:#8a4b2f;--bad:#c4202f;--scr:#0e5a66;--bez:#101417;--mint:#8fe0c4;--soft:#b9d2d6;--off:#2b525b}
+body{background:#c8d8d4}
+button{border-radius:14px;box-shadow:none;background:var(--yel);color:#2a0d02}button:active{transform:scale(.97);box-shadow:none}
+button.q{box-shadow:inset 0 0 0 1.5px #9fb6bb}
+
+/* schermo: vale per entrambi */
+#ph{position:relative;margin:0 auto;background:var(--scr);min-height:100dvh;display:flex;flex-direction:column}
+#st{position:sticky;top:0;z-index:7;display:flex;justify-content:space-between;align-items:center;gap:12px;height:34px;padding:0 16px;background:var(--dk);color:#fff;font:600 14px 'Instrument Sans',sans-serif}
+#st>span,#bat{display:flex;align-items:center;gap:10px}#st svg{display:block}#bat{margin-left:auto}
+#top{height:200px;background:#dfe7dc;cursor:pointer}
+#hud{inset:10px 12px auto}#hud h1,#hud p{display:none}#opt{margin-left:auto;background:#fff;border-radius:999px;color:var(--ink)}
+#say{top:12px;left:12px;right:auto;width:min(66%,280px);border-radius:16px;color:var(--ink);box-shadow:0 4px 14px #0b2e3640}#say .m{color:var(--bad)}#say .p{color:var(--blu)}
+#top::after{background:#062129}
+#bar{position:sticky;top:34px;background:var(--dk);padding:10px 14px 12px;border-radius:0 0 22px 22px}
+.mt,#res .l,#mini{color:var(--soft)}#res i,#trip i,.mw i{background:var(--off)}#res i b{background:#fff}#trip i b{background:var(--yel)}.mw b{background:var(--mint)}.mw .w3{background:#6b2f33}.mw .w3 b{background:#ff7a6b}#res .lo,.mt .lo{color:#ffb0a3}
+#acts .alt{background:#fff;color:var(--ink);box-shadow:none}#acts .nap{background:var(--mint);color:#06352a;box-shadow:none}#acts button:disabled{background:var(--off);color:#a9c3c8}#acts #auto{box-shadow:inset 0 0 0 1.5px #5f858d}
+#main{display:block;width:100%;padding:16px 14px 40px;max-width:none}#diary{display:none}
+#view h2{color:#fff;font-size:20px;margin-top:4px}.card h2,#view .card h2{color:inherit}
+.card,.list,.acc,.item{border-radius:20px}.card.rev{background:#ffd9c9;color:var(--ink)}.card.rev button{background:var(--dk);color:#fff}.card.debt{background:var(--bad);color:#fff}.warnc{box-shadow:inset 0 0 0 3px var(--yel)}.cst{border-radius:8px}.cst.ok{color:#07684a}
+.nw{background:var(--yel);color:#2a0d02}.rw.now{box-shadow:none;background:#fff4ee}.chip[aria-pressed=true]{border-color:#fff}
+#goal{background:var(--dk);color:#fff}
+#foot{position:sticky;inset:auto 0 0;background:none;border:0;margin-top:auto}
+#tk{background:#fff;border-radius:18px;padding:9px 10px 9px 14px;margin-bottom:8px;box-shadow:0 6px 18px #06232a55}#tk::before{content:'';flex:none;width:9px;height:9px;border-radius:50%;background:var(--yel)}#tick{-webkit-line-clamp:2}
+#nav button{min-width:0;display:grid;justify-items:center;gap:4px;font:600 12px 'Instrument Sans',sans-serif;padding:0;background:none!important;color:#fff!important}
+#nav .ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center}#nav button[aria-current=true]{font-weight:700}#nav button.dot::after{top:-5px;right:calc(50% - 30px);width:16px;height:16px;border:2px solid var(--scr)}
+#nav:has(button:nth-child(7)) .ic{width:38px;height:38px}#nav:has(button:nth-child(7)) button{font-size:11px}
+dialog{border-radius:26px;width:min(440px,calc(100vw - 24px))}dialog::backdrop{background:#062129cc}
+.tipg svg{background:var(--wall);border-radius:50%}
+/* finestra di sole informazioni: parla il dispositivo, non il personaggio */
+.inf{display:flex;gap:14px;align-items:center}.inf .ic{flex:none;width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:var(--scr)}
+.fl.b{display:none}
+#map{width:100%;height:100%;display:block}
+body:not([data-tab=room]) #scene,body[data-tab=room] #fon{display:none!important}
+
+/* ---------- telefono */
+.phone #ph{max-width:460px}.phone #win,.phone #fon{display:contents}.phone :is(#wt,#ed,#base){display:none}
+.phone[data-tab=room] #top{height:220px}
+.phone #foot{padding:0 10px calc(10px + env(safe-area-inset-bottom,0px))}
+.phone #nav{background:var(--dk);border-radius:26px;padding:9px 8px 7px;gap:2px;justify-content:space-around}.phone #nav button{flex:1 1 0}.phone #nav button[aria-current=true] .ic{outline:3px solid #fff;outline-offset:2px}
+#crk{position:absolute;top:0;right:0;width:170px;height:260px;pointer-events:none;z-index:8}
+@media(min-width:760px){.phone{padding:26px 0}.phone #ph{width:430px;height:min(900px,calc(100dvh - 52px));min-height:0;border:12px solid var(--bez);border-radius:54px;overflow:auto;scrollbar-width:none;box-shadow:0 30px 60px #0b2e3655}.phone :is(#st,#top,#bar,#foot){flex:none}}
+
+/* ---------- portatile */
+.pc #crk{display:none}
+.pc #st{height:44px;border-top:0;padding:0 12px 0 16px}.pc #opt{margin:0;min-height:32px;height:32px;padding:0 14px;font-size:14px;position:relative}.pc #opt::after{content:'';position:absolute;inset:-6px}
+.pc #top{height:240px;background:var(--scr)}.pc #bar{top:44px;border-radius:0;border-top:1px solid #1d4650}
+#win{position:absolute;inset:12px;border-radius:12px;overflow:hidden;background:#06232a;display:flex;flex-direction:column;box-shadow:0 8px 22px #06232a66}
+.pc.gig:not([data-tab=room]) #win{right:122px}
+#wt{flex:none;display:flex;align-items:center;gap:8px;height:28px;padding:0 10px 0 12px;background:#e3eef0;color:var(--ink);font:600 13px 'Instrument Sans',sans-serif}#wt span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#wt i{width:11px;height:11px;border-radius:3px;background:#9fb6bb}#wt i:last-child{background:var(--yel)}
+.pc #scene{flex:1;min-height:0}.pc[data-tab=room] #ed{display:none}
+#ed{flex:1;min-height:0;margin:0;padding:8px 0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;color:#e8f2f3;font:13px/19px ui-monospace,Menlo,Consolas,monospace}
+#ed.few{justify-content:flex-start}#ed div{flex:none;height:19px;white-space:pre;overflow:hidden}#ed s{display:inline-block;width:32px;padding-right:10px;text-align:right;text-decoration:none;color:#6f979f}#ed .k{color:#ff9a7a}#ed .g{color:var(--mint)}#ed .c{color:#9dbcc2}#ed .cu{display:inline-block;width:8px;height:15px;vertical-align:-2px;background:var(--yel)}
+#fon{position:absolute;right:12px;top:14px;width:96px;height:186px;border:5px solid var(--bez);border-radius:18px;overflow:hidden;background:#e4ebdf;box-shadow:0 8px 22px #06232a66;transform:rotate(3deg)}.pc:not(.gig) #fon{display:none}
+.pc #fon::after{content:'';position:absolute;inset:0;background:no-repeat right top/80px 120px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 120' fill='none' stroke='%23fff'%3E%3Cpath stroke-width='1.6' d='M80 16L62 26 50 22 38 38 34 60 20 74M62 26L58 46 66 70 60 98M38 38L22 32 8 36M66 70L80 80M34 60L42 86'/%3E%3C/svg%3E")}
+.pc #main{padding-bottom:28px}
+.pc #foot{background:var(--dk);padding-bottom:env(safe-area-inset-bottom,0px)}.pc #tk{border-radius:0;margin:0;box-shadow:none;background:#e3eef0;max-width:none}
+.pc #nav{gap:0;max-width:none}.pc #nav button{flex:1 1 0;padding:7px 2px 6px;border-radius:0}.pc #nav .ic{width:36px;height:36px;border-radius:9px}.pc #nav button[aria-current=true]{background:var(--off)!important;box-shadow:inset 0 3px var(--yel)}.pc #nav button.dot::after{top:3px;right:calc(50% - 25px);border-color:var(--dk)}
+#base{display:none}
+@media(min-width:900px){
+ .pc{padding:20px 24px;height:100dvh;overflow:hidden}
+ .pc #ph{max-width:1320px;height:calc(100dvh - 72px);min-height:0;border:14px solid var(--bez);border-radius:22px 22px 4px 4px;display:grid;grid-template:44px 240px auto auto minmax(110px,1fr)/100px minmax(0,1fr) minmax(340px,400px);overflow:hidden auto;scrollbar-width:none}
+ .pc #st{grid-column:1/-1}.pc #foot{grid-area:2/1/-1/2;margin:0;padding:12px 8px;position:static;overflow:auto;scrollbar-width:none}.pc #tk{display:none}
+ .pc #nav{flex-direction:column;gap:6px;margin:0}.pc #nav button{flex:none;font-size:13px;padding:9px 2px 7px;border-radius:14px}.pc #nav .ic{width:42px;height:42px;border-radius:12px}.pc #nav button[aria-current=true]{box-shadow:none}.pc #nav button.dot::after{right:calc(50% - 28px)}
+ .pc #main{display:contents}.pc #view{grid-area:2/2/-1/3;overflow:auto;padding:18px 18px 28px;align-content:start;grid-auto-rows:max-content;scrollbar-color:#5f858d transparent}
+ .pc #top{grid-area:2/3;height:auto}.pc #prim{grid-area:3/3;background:var(--dk);padding:12px 14px 2px}.pc #bar{grid-area:4/3;border-top:0;position:static}.pc #diary{display:block;grid-area:5/3;position:static;max-height:none;margin:0 12px 12px;border-radius:0 0 16px 16px;margin:0;border-radius:0;background:#fff;overflow:auto}
+ 
+ .pc #base{display:block;position:relative;max-width:1400px;height:24px;margin:0 auto;background:#252d31;border-radius:3px 3px 18px 18px}#base svg{position:absolute;right:44px;top:-15px;width:42px;height:42px;transform:rotate(-12deg)}#base::before{content:'';position:absolute;left:calc(50% - 60px);width:120px;height:8px;background:#161b1e;border-radius:0 0 8px 8px}
+}
+/* accensione del portatile: una volta sola, un tocco la salta */
+#boot{position:fixed;inset:0;z-index:40;background:var(--dk);color:#fff;display:grid;place-content:center;justify-items:center;gap:16px;text-align:center;padding:24px;animation:bo .25s}@keyframes bo{from{opacity:0}}
+#boot b{font:700 24px 'Bricolage Grotesque',sans-serif}#boot p{color:var(--soft)}#boot i{width:220px;height:8px;border-radius:4px;background:var(--off);overflow:hidden}#boot i::before{content:'';display:block;height:100%;background:var(--yel);animation:bp 2.3s linear both}@keyframes bp{0%{width:0}25%{width:38%}55%{width:44%}70%{width:90%}92%{width:92%}100%{width:100%}}
+
+.pc #top{height:240px}
+/* informazioni: parla il dispositivo, quindi un altro carattere */
+.info{font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;display:grid;gap:14px;animation:bo .25s}.info h2{font:600 19px/1.25 'IBM Plex Mono',ui-monospace,monospace}.info .does{background:var(--bg);font-size:15px;line-height:1.55;border-radius:14px}
+#acts .hell{background:#5a2320;color:#ffd9c9}
+#acts button small{line-height:1.2;margin-top:2px}
+.rw{padding:12px 14px}.rw h3{margin-bottom:2px}
+#acts small span{white-space:nowrap}
+/* ---------- risorse: forma, colore e posto fissi */
+.r-money{--c:#7fe3a1}.r-code{--c:#ff9a70}.r-slp{--c:#ffd34d}.r-pat{--c:#ff9ec7}.r-xp{--c:#8fc4ff}.r-hell{--c:#ff7a5c}.r-bug{--c:#c9d86a}.r-tok{--c:#c4aaff}.r-rep{--c:#ffd34d}.r-mod{--c:#7fdbe0}.r-data{--c:#a9c2ff}.r-pap{--c:#e6dcc3}
+#res{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px 12px;margin-top:9px}#res>div{grid-column:span 2;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 7px;align-items:center;line-height:1.15}
+#res .ri{color:var(--c)}#res .l{display:block;font-size:12.5px;color:var(--c);white-space:nowrap}#res .l small{font-size:12px;color:var(--soft);margin-left:5px}#res .num{display:block;font-size:16px;white-space:nowrap}
+#res i{grid-column:1/-1;height:6px;border-radius:3px;margin-top:4px}#res i b{background:var(--c);border-radius:3px}
+#res .big{grid-column:span 3;background:#123f49;border-radius:14px;padding:8px 11px;gap:0 10px}#res .big .num{font-size:20px;line-height:1.1}#res .big:only-child,#res .big:first-child:not(:has(+.big)){grid-column:1/-1}#res .big i{background:#06232a}
+#res .lw{outline:2px solid #ff7a6b;outline-offset:4px;border-radius:8px}#res .big.lw{outline-offset:-2px;border-radius:14px}#res .r-hell.lw,#res .r-code.lw{outline-color:var(--c)}#res .num.lo{color:#ffc4ba}
+#mini span{color:var(--soft);display:inline-flex;align-items:center;gap:4px}#mini .ri{color:var(--c)}
+.cst .ri{vertical-align:-2px;margin-right:4px}
+#acts .nap{background:#ffd34d;color:#3a2a00}
+@media(min-width:760px) and (max-width:899px){.pc #res{grid-template-columns:repeat(12,minmax(0,1fr))}}
+#res>div:not(.big):not(.r-bug):not(.r-tok) .l small{display:none}
+
+/* recensioni */
+.r-rep{--c:#e9b98a}.stars{display:inline-block;position:relative;font:400 19px/1 'Instrument Sans',sans-serif;letter-spacing:1px;color:#c3d2d6;vertical-align:-1px;white-space:nowrap}.stars::before{content:'★★★★★'}.stars::after{content:'★★★★★';position:absolute;left:0;top:0;width:var(--p);overflow:hidden;color:#e08a00}
+.rvb .big{font:800 34px/1 'Bricolage Grotesque',sans-serif}.rvb .row{align-items:center;gap:12px}.rvl{max-height:340px;overflow:auto;display:grid;gap:12px}.rvl .stars{font-size:16px}.rvl p{margin-top:2px}
+#say .stars{display:table;margin-bottom:3px}#say .by{display:block;font:700 15px 'Bricolage Grotesque',sans-serif}
+/* scorrendo restano in vista le risorse in alto e i pulsanti principali in basso; calendario e azioni lunghe scorrono via */
+.phone #bar{display:contents}.phone #bar>*{background:var(--dk);padding-inline:14px;margin:0;flex:none}.phone #mon{padding-top:10px}.phone #res{position:sticky;top:34px;z-index:5;padding-block:9px 9px}.phone #mini{padding-bottom:4px}.phone #trip{padding-block:4px 12px}.phone #acts{padding-block:2px 14px}
+.phone #acts,.phone #bar:has(#acts:empty) #trip{border-radius:0 0 22px 22px}
+@media(max-width:899px){.pc #bar{display:contents}.pc #bar>*{background:var(--dk);padding-inline:14px;margin:0;flex:none}.pc #mon{padding-top:10px}.pc #res{position:sticky;top:44px;z-index:5;padding-block:9px 9px}.pc #mini{padding-bottom:4px}.pc #trip{padding-block:4px 12px}.pc #acts{padding-block:2px 14px}}
+#acts:empty,#prim:empty{display:none!important}
+/* pulsanti principali: una fila sola, alta uguale, che non si sposta mai */
+#prim{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}#prim button{height:60px;padding:4px 6px;font-size:17px;line-height:1.1}#prim button small{display:block;margin-top:2px;font:400 13px/1.15 'Instrument Sans',sans-serif}#prim button small span{white-space:nowrap}#prim .alt{background:#fff;color:var(--ink);box-shadow:none}#prim button:disabled{background:var(--off);color:#a9c3c8}
+#foot #prim{padding:8px 12px}.phone #foot #prim{padding:8px;margin-bottom:8px;border-radius:22px;background:var(--dk)}
+#acts[data-n] button{grid-column:span 2}#acts[data-n="1"] button{grid-column:span 6}#acts[data-n="2"] button,#acts[data-n="4"] button{grid-column:span 3}
+/* si tocca, non si seleziona. Restano selezionabili i campi e l'Officina */
+body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}input,textarea,#off{user-select:text;-webkit-user-select:text}
+/* le finestre entrano dal basso: si vede che è arrivato qualcosa prima di toccarlo */
+dialog[open]{animation:din .42s cubic-bezier(.2,1.25,.4,1)}dialog[open]::backdrop{animation:bo .3s}@keyframes din{from{opacity:0;transform:translateY(70px) scale(.92)}55%{opacity:1}}
+@media(prefers-reduced-motion:reduce){dialog[open]{animation:bo .2s}}
+#prim[data-n="3"]{grid-auto-flow:row;grid-template-columns:1fr 1.45fr .85fr}
+#acts[data-n="1"] button:nth-child(n){grid-column:span 6}#acts[data-n="2"] button:nth-child(n),#acts[data-n="4"] button:nth-child(n){grid-column:span 3}#acts[data-n="3"] button:nth-child(n){grid-column:span 2}
+.phone #foot{background:var(--scr);padding-top:8px}
+@media(min-width:900px){.pc #ph{grid-template-rows:44px clamp(150px,22dvh,240px) auto auto minmax(110px,1fr)}.pc #top{height:auto}.pc #fon{height:calc(100% - 26px);width:92px}}
+
+/* riposo: la parte di energia che la stanza non sa più ridare è tratteggiata */
+#res i{position:relative}#res i u{position:absolute;right:0;top:0;height:100%;background:repeating-linear-gradient(115deg,#ff9d8c 0 3px,#4a2f33 3px 6px)}
+#later{padding:0 14px}#later small{display:block;margin-top:8px;font:600 17px 'Instrument Sans',sans-serif}
+#acts .risk{background:#c4202f;color:#fff}
